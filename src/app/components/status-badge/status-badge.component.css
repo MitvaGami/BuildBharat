@@ -1,0 +1,16 @@
+:host { display: inline-block; }
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 99px;
+  border: 1px solid currentColor;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+.OPEN, .PENDING { color: #ffb27a; background: rgba(255, 178, 122, 0.12); }
+.ASSIGNED { color: #8ec5ff; background: rgba(142, 197, 255, 0.12); }
+.IN_PROGRESS { color: #5ad1c6; background: rgba(90, 209, 198, 0.12); }
+.COMPLETED, .WON { color: #7bd88f; background: rgba(123, 216, 143, 0.12); }
+.REJECTED { color: #ff9a9a; background: rgba(255, 154, 154, 0.12); }

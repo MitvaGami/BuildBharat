@@ -1,0 +1,32 @@
+<app-sub-nav />
+<section class="page">
+  <div class="container">
+    <h1>Available projects</h1>
+    <p class="lead">Open projects you can bid on. The quotation is the builder's offer for the work.</p>
+
+    @if (rows().length) {
+      <div class="grid">
+        @for (p of rows(); track p.id) {
+          <article class="card">
+            <h3>{{ p.name }}</h3>
+            <ul class="info-list">
+              <li><span>Location</span><b>{{ p.location }}</b></li>
+              <li><span>Area</span><b>{{ p.area | number }} sq ft</b></li>
+              <li><span>Total flats</span><b>{{ p.totalFlats }}</b></li>
+              <li><span>Builder quotation</span><b>{{ p.quotation | inr }}</b></li>
+            </ul>
+            <p class="muted" style="margin: 14px 0">{{ p.description }}</p>
+            @if (p.myBid) {
+              <p class="note success">Your bid: {{ p.myBid.amount | inr }} in {{ p.myBid.timelineDays }} days</p>
+            }
+            <a [routerLink]="['/contractor/projects', p.id, 'bid']" class="btn btn-primary btn-small">
+              {{ p.myBid ? 'Edit bid' : 'Place bid' }}
+            </a>
+          </article>
+        }
+      </div>
+    } @else {
+      <div class="empty" style="margin-top: 28px">No open projects right now. Check back soon.</div>
+    }
+  </div>
+</section>

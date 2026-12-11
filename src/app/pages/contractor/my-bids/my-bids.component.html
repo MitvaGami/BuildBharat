@@ -1,0 +1,36 @@
+<app-sub-nav />
+<section class="page">
+  <div class="container">
+    <h1>My bids</h1>
+    <p class="lead">Track every bid you have placed. The admin selects one contractor per project.</p>
+
+    @if (rows().length) {
+      <div class="table-wrap" style="margin-top: 28px">
+        <table>
+          <thead>
+            <tr><th>Project</th><th>Quotation</th><th>My bid</th><th>Timeline</th><th>Status</th><th>Submitted</th><th></th></tr>
+          </thead>
+          <tbody>
+            @for (b of rows(); track b.id) {
+              <tr>
+                <td><strong>{{ b.project?.name ?? 'Removed project' }}</strong><br><span class="muted">{{ b.project?.location }}</span></td>
+                <td>{{ b.project?.quotation | inr }}</td>
+                <td>{{ b.amount | inr }}</td>
+                <td>{{ b.timelineDays }} days</td>
+                <td><app-status-badge [status]="b.status" /></td>
+                <td>{{ b.createdAt | date: 'd MMM y' }}</td>
+                <td>
+                  @if (b.status === 'PENDING' && b.project?.status === 'OPEN') {
+                    <a [routerLink]="['/contractor/projects', b.projectId, 'bid']" class="btn btn-outline btn-small">Edit</a>
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else {
+      <div class="empty" style="margin-top: 28px">You have not placed any bids yet.</div>
+    }
+  </div>
+</section>

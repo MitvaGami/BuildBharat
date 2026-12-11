@@ -1,0 +1,26 @@
+<svg class="sky" viewBox="0 0 1440 340" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+  <circle class="sun" cx="1262" cy="70" r="46" />
+  <path class="far-hills" d="M0 262C170 226 330 276 520 246S860 214 1010 246S1300 230 1440 214V340H0Z" />
+
+  <g class="birds">
+    <path d="M0 0q5-6 10 0q5-6 10 0" transform="translate(150 96)" />
+    <path d="M0 0q4-5 8 0q4-5 8 0" transform="translate(124 122)" />
+    <path d="M0 0q4-5 8 0q4-5 8 0" transform="translate(190 128)" />
+  </g>
+
+  @for (t of towers; track $index) {
+    <g class="tower" [class.dim]="t.dim" [style.animation-delay]="t.delay + 's'">
+      <path class="body" [attr.d]="t.d" />
+      @if (t.lines) { <path class="lines" [attr.d]="t.lines" /> }
+    </g>
+  }
+
+  <g class="site">
+    <rect class="body" [attr.x]="site.scaffold.x" [attr.y]="site.scaffold.y" [attr.width]="site.scaffold.w" [attr.height]="scaffoldHeight" />
+    <path class="lines" [attr.d]="scaffold" />
+    <path class="crane" [attr.d]="crane" />
+    <rect class="crane" [attr.x]="site.load.x" [attr.y]="site.load.y" [attr.width]="site.load.w" [attr.height]="site.load.h" />
+  </g>
+
+  <path class="hill" d="M0 322C140 304 300 326 470 316S800 296 980 318S1290 304 1440 314V340H0Z" />
+</svg>

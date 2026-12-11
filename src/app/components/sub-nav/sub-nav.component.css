@@ -1,0 +1,11 @@
+:host { display: block; }
+.bar { background: var(--bg-soft); border-bottom: 1px solid var(--border); }
+.tabs { display: flex; gap: 6px; overflow-x: auto; padding-top: 8px; }
+a {
+  padding: 12px 16px;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+}
+a:hover { color: var(--text); }
+a.active { color: var(--text); border-bottom-color: var(--accent); }

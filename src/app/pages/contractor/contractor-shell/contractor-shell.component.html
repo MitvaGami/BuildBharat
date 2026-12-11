@@ -1,0 +1,32 @@
+<div class="shell">
+  <header class="topbar">
+    <a routerLink="/" class="brand">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V9l5-3v15M9 21V4l6 3v14M15 21V11l5 2v8M3 21h18" /></svg>
+      Build Bharat
+    </a>
+    <span class="portal">Builder &amp; Contractor Portal</span>
+
+    <div class="right">
+      <div class="user">
+        <span class="avatar">{{ initial() }}</span>
+        <span class="uname">{{ auth.user()?.name }}</span>
+      </div>
+      <button type="button" class="btn btn-outline btn-small" (click)="logout()">Logout</button>
+    </div>
+  </header>
+
+  <aside class="side">
+    <nav aria-label="Contractor">
+      @for (i of items; track i.label) {
+        <a [routerLink]="i.path" routerLinkActive="active">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path [attr.d]="i.icon" /></svg>
+          {{ i.label }}
+        </a>
+      }
+    </nav>
+  </aside>
+
+  <main class="content">
+    <router-outlet />
+  </main>
+</div>

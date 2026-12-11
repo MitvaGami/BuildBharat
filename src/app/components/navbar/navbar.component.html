@@ -1,0 +1,32 @@
+<header class="navbar">
+  <div class="container bar">
+    <a routerLink="/" class="logo" (click)="close()">
+      <img
+        src="/build-bharat-logo.png"
+        alt="Build Bharat Logo"
+        class="logo-image"
+      />
+      <span>Build Bharat</span>
+    </a>
+
+    <button class="menu-toggle" type="button" aria-label="Toggle menu"
+            [attr.aria-expanded]="open()" (click)="toggle()">Menu</button>
+
+    <nav class="links" [class.open]="open()" aria-label="Main">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="close()">Home</a>
+      <a routerLink="/about-us" routerLinkActive="active" (click)="close()">About us</a>
+      <a routerLink="/services" routerLinkActive="active" (click)="close()">Services</a>
+      <a routerLink="/contact-us" routerLinkActive="active" (click)="close()">Contact us</a>
+
+      @if (auth.isLoggedIn()) {
+        <a [routerLink]="auth.homeRoute()" routerLinkActive="active" (click)="close()">Dashboard</a>
+        @if (auth.profileRoute(); as profile) {
+          <a [routerLink]="profile" routerLinkActive="active" (click)="close()">Profile</a>
+        }
+        <button type="button" class="btn btn-outline btn-small" (click)="logout()">Logout</button>
+      } @else {
+        <a routerLink="/login" class="btn btn-primary btn-small" (click)="close()">Login</a>
+      }
+    </nav>
+  </div>
+</header>

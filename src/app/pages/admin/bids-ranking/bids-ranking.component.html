@@ -1,0 +1,61 @@
+@if (project(); as p) {
+  <a routerLink="/admin/dashboard" class="back">← Back to dashboard</a>
+
+  <div class="head">
+    <div>
+      <h1>{{ p.name }}</h1>
+      <p class="sub">{{ p.location }} · Builder quotation {{ p.quotation | inr }}</p>
+    </div>
+    <div class="sortbox">
+      <label for="sort">Sort bids by</label>
+      <select id="sort" [ngModel]="sort()" (ngModelChange)="sort.set($event)">
+        <option value="amount">Lowest bid</option>
+        <option value="rating">Highest rating</option>
+        <option value="days">Fastest timeline</option>
+      </select>
+    </div>
+  </div>
+
+  @if (p.status !== 'OPEN') {
+    <p class="notice">This project is already assigned. You can still see all bids below.</p>
+  }
+
+  <div class="table-card">
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr><th>#</th><th>Contractor</th><th>Rating</th><th>Bid</th><th>Vs quotation</th><th>Timeline</th><th>Note</th><th>Status</th><th class="act"></th></tr>
+        </thead>
+        <tbody>
+          @for (b of rows(); track b.id; let i = $index) {
+            <tr>
+              <td>{{ i + 1 }}</td>
+              <td>
+                <strong>{{ b.contractorName }}</strong>
+                <div class="tags">
+                  @if (b.id === lowestId()) { <span class="tag">Lowest bid</span> }
+                  @if (b.id === topRatedId()) { <span class="tag">Top rated</span> }
+                  @if (b.id === fastestId()) { <span class="tag">Fastest</span> }
+                </div>
+              </td>
+              <td class="nowrap">{{ b.rating ? '★ ' + b.rating + ' / 5' : 'No reviews' }}</td>
+              <td class="nowrap">{{ b.amount | inr }}</td>
+              <td class="nowrap">{{ b.saving }}% below</td>
+              <td class="nowrap">{{ b.timelineDays }} days</td>
+              <td class="note">{{ b.note || '-' }}</td>
+              <td><app-status-badge [status]="b.status" /></td>
+              <td class="act">
+                @if (p.status === 'OPEN' && b.status === 'PENDING') {
+                  <button type="button" class="btn btn-primary btn-small" (click)="assign(b)">Assign</button>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <p class="hint">The admin decides manually. Sorting and tags only help you compare.</p>
+} @else {
+  <p class="none">Project not found. <a routerLink="/admin/dashboard" class="back">Back to dashboard</a></p>
+}

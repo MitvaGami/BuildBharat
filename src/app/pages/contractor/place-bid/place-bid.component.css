@@ -1,0 +1,340 @@
+
+:host {
+  display: block;
+}
+
+.page {
+  min-height: 100vh;
+  padding: 40px 28px;
+  background: var(--bg, #160e0b);
+}
+
+.container {
+  max-width: 1250px;
+  margin: auto;
+}
+
+/* Heading */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+  gap: 16px;
+}
+
+h1 {
+  margin: 8px 0;
+  color: #f5eee8;
+  font-size: 34px;
+}
+
+.eyebrow,
+.section-label {
+  color: #c18c62;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.lead,
+.project-location {
+  color: #b9a99c;
+  font-size: 14px;
+}
+
+.project-status {
+  padding: 8px 13px;
+  border: 1px solid #477c51;
+  border-radius: 20px;
+  color: #8dce9c;
+  font-size: 12px;
+}
+
+/* Main cards */
+.two-col {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 22px;
+  align-items: start;
+}
+
+.project-card,
+.bid-card {
+  padding: 26px;
+  border: 1px solid rgba(190, 139, 94, 0.22);
+  border-radius: 12px;
+  background: #211712;
+}
+
+/* Project details */
+.card-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(190, 139, 94, 0.15);
+}
+
+.heading-icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 9px;
+  background: #38271c;
+  color: #e8ad79;
+  font-size: 25px;
+}
+
+.card-heading h2,
+.form-heading h2 {
+  margin: 7px 0;
+  color: #f5eee8;
+  font-size: 20px;
+}
+
+.project-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 22px 0;
+}
+
+.stat,
+.quotation-box {
+  padding: 17px;
+  border: 1px solid rgba(190, 139, 94, 0.16);
+  border-radius: 9px;
+  background: #291d17;
+}
+
+.stat span,
+.quotation-box span,
+.quotation-box small {
+  display: block;
+  color: #b9a99c;
+  font-size: 12px;
+}
+
+.stat strong {
+  display: block;
+  margin-top: 8px;
+  color: #f3e6da;
+  font-size: 17px;
+}
+
+.quotation-box strong {
+  display: block;
+  margin: 9px 0;
+  color: #efb581;
+  font-size: 24px;
+}
+
+.description {
+  margin-top: 22px;
+}
+
+.description h3 {
+  color: #e9d7c8;
+  font-size: 14px;
+}
+
+.description p,
+.info-note p {
+  color: #b9a99c;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.info-note {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+  padding: 12px;
+  border-radius: 8px;
+  background: rgba(190, 139, 94, 0.07);
+}
+
+.info-note p {
+  margin: 0;
+}
+
+.note-icon {
+  color: #d6a77e;
+}
+
+/* Bid form */
+.form-heading {
+  padding-bottom: 20px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid rgba(190, 139, 94, 0.15);
+}
+
+.form-heading p {
+  color: #a99585;
+  font-size: 13px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 22px;
+}
+
+.field label {
+  color: #e8d7c9;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.field label span,
+.field-hint {
+  color: #a99585;
+  font-size: 11px;
+}
+
+.input-wrapper {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  border: 1px solid rgba(190, 139, 94, 0.25);
+  border-radius: 8px;
+  background: #19110e;
+}
+
+.input-wrapper:focus-within,
+.field textarea:focus {
+  border-color: #bd895f;
+  outline: none;
+}
+
+.input-wrapper input {
+  width: 100%;
+  min-width: 0;
+  padding: 13px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #f5eee8;
+  font: inherit;
+}
+
+.input-prefix,
+.input-suffix {
+  padding: 0 14px;
+  color: #d7a578;
+}
+
+.field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px;
+  border: 1px solid rgba(190, 139, 94, 0.25);
+  border-radius: 8px;
+  outline: none;
+  background: #19110e;
+  color: #f5eee8;
+  font: inherit;
+  resize: vertical;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: #77685e;
+}
+
+/* Error and buttons */
+.error {
+  padding: 12px;
+  border-radius: 8px;
+  background: rgba(180, 65, 55, 0.1);
+  color: #f0a39b;
+  font-size: 13px;
+}
+
+.form-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(190, 139, 94, 0.15);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 43px;
+  padding: 0 20px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn-primary {
+  border: 1px solid #d5a071;
+  background: linear-gradient(135deg, #e1ae7e, #bd895f);
+  color: #21150f;
+}
+
+.btn-outline {
+  border: 1px solid #bd895f;
+  background: transparent;
+  color: #dfc2a9;
+}
+
+.btn:hover {
+  filter: brightness(1.1);
+}
+
+.footer-note {
+  color: #88786d;
+  font-size: 11px;
+  text-align: right;
+}
+
+/* Empty state */
+.empty {
+  padding: 45px;
+  border: 1px dashed rgba(190, 139, 94, 0.3);
+  border-radius: 12px;
+  background: #211712;
+  color: #b9a99c;
+  text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 850px) {
+  .two-col {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .page {
+    padding: 25px 15px;
+  }
+
+  .page-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .project-card,
+  .bid-card {
+    padding: 19px;
+  }
+
+  .form-footer {
+    flex-direction: column-reverse;
+  }
+
+  .form-footer .btn {
+    width: 100%;
+  }
+}

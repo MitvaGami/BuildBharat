@@ -1,0 +1,146 @@
+@if (selected(); as p) {
+  <div class="head">
+    <div>
+      <h1>Welcome, {{ auth.user()?.name }} 👋</h1>
+      <p class="sub">Plan • Publish • Bid • Build • Track</p>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><span class="kicon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8l8-5 8 5v13M9 21v-6h6v6" /></svg></span><div><b>{{ stats().active }}</b><small>Active Projects</small></div></div>
+      <div class="kpi"><span class="kicon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l9 9-8 8-9-9Z" /></svg></span><div><b>{{ stats().openBids }}</b><small>Open Bids</small></div></div>
+      <div class="kpi"><span class="kicon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M21 21v-2a4 4 0 0 0-3-3.9" /></svg></span><div><b>{{ stats().contractors }}</b><small>Contractors</small></div></div>
+      <div class="kpi"><span class="kicon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M12 3a9 9 0 0 1 9 9" /></svg></span><div><b>{{ stats().avg }}%</b><small>Avg. Progress</small></div></div>
+    </div>
+  </div>
+
+  <div class="top-grid">
+    <!-- 3D model -->
+    <section class="card viewer" #viewerCard>
+      <div class="card-top">
+        <span class="ticon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8l8-5 8 5v13M9 21v-6h6v6" /></svg></span>
+        <div class="ttl">
+          <select class="proj-select" aria-label="Project" (change)="selectedId.set($any($event.target).value)">
+            @for (x of mine(); track x.id) { <option [value]="x.id" [selected]="x.id === p.id">{{ x.name }}</option> }
+          </select>
+          <small>{{ p.location }} | {{ model().floors }} floors</small>
+        </div>
+        <a routerLink="/builder/modeling" [queryParams]="{ id: p.id }" class="btn btn-outline btn-small">Edit 3D model</a>
+        <button type="button" class="icon-btn" aria-label="Full screen" (click)="fullscreen()">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
+        </button>
+      </div>
+
+      <div class="stage">
+        <app-building-viewer [elevation]="model().elevation" [floors]="model().floors" [width]="model().width"
+                             [depth]="model().depth" [floorHeight]="model().floorHeight" [mode]="mode()" [layers]="layers()" />
+        @if (!model().custom) {
+          <p class="hint">Showing a sample facade. <a routerLink="/builder/modeling" [queryParams]="{ id: p.id }">Upload an elevation</a> to see your own building.</p>
+        }
+        <div class="layers" role="group" aria-label="Layers">
+          @for (l of layerList; track l.key) {
+            <label><input type="checkbox" [checked]="layers()[l.key]" (change)="toggle(l.key)"> {{ l.label }}</label>
+          }
+        </div>
+        <div class="modes" role="group" aria-label="View mode">
+          @for (m of modes; track m.key) {
+            <button type="button" [class.on]="mode() === m.key" (click)="setMode(m.key)">{{ m.label }}</button>
+          }
+        </div>
+      </div>
+    </section>
+
+    <div class="right-col">
+      <!-- progress -->
+      <section class="card">
+        <h2 class="card-title"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M7 14l4-4 3 3 5-6" /></svg> Project Progress</h2>
+        <div class="prog-body">
+          <div class="donut">
+            <svg viewBox="0 0 140 140" aria-hidden="true">
+              <circle class="track" cx="70" cy="70" r="54" />
+              <circle class="val" cx="70" cy="70" r="54" [attr.stroke-dasharray]="dash()" transform="rotate(-90 70 70)" />
+            </svg>
+            <div class="donut-label"><b>{{ p.percentComplete }}%</b><small>Completed</small></div>
+          </div>
+          <ul class="stages">
+            @for (s of stages(); track s.name) {
+              <li [class]="s.state"><span class="line"></span>{{ s.name }}<span class="mark"></span></li>
+            }
+          </ul>
+        </div>
+      </section>
+
+      <!-- timeline -->
+      @if (timeline(); as t) {
+        <section class="card">
+          <div class="tl-head">
+            <h2 class="card-title"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" /></svg> Project Timeline</h2>
+            <small class="muted">{{ t.start | date: 'MMM y' }} – {{ t.end | date: 'MMM y' }}</small>
+          </div>
+          <div class="gantt">
+            @for (r of t.rows; track r.name) {
+              <div class="g-row">
+                <span class="g-name">{{ r.name }}</span>
+                <div class="g-track">
+                  <i class="bar {{ r.state }}" [style.left.%]="r.from" [style.width.%]="r.to - r.from"></i>
+                </div>
+              </div>
+            }
+            <span class="today" [style.left.%]="t.today" title="Today"></span>
+          </div>
+        </section>
+      }
+    </div>
+  </div>
+
+  <div class="bottom-grid">
+    <!-- insights -->
+    <section class="card">
+      <h2 class="card-title"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2" /></svg> Project Insights</h2>
+      <div class="ins-row">
+        <div><b>{{ p.quotation | inrShort }}</b><small>Quotation</small></div>
+        <div><b>{{ winning()?.amount | inrShort }}</b><small>Committed</small></div>
+        <div><b>{{ p.percentComplete }}%</b><small>Work Progress</small></div>
+      </div>
+      <svg class="chart" viewBox="0 0 300 90" preserveAspectRatio="none" aria-label="Progress over time">
+        <path class="area" [attr.d]="chart().area" />
+        <path class="ln" [attr.d]="chart().line" vector-effect="non-scaling-stroke" />
+      </svg>
+    </section>
+
+    <!-- bids -->
+    <section class="card">
+      <div class="tl-head">
+        <h2 class="card-title"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8" /></svg> Contractor Bids ({{ projectBids().length }})</h2>
+        <a routerLink="/builder/projects" class="link">View All →</a>
+      </div>
+      @if (projectBids().length) {
+        <ul class="bids">
+          @for (b of projectBids().slice(0, 3); track b.id) {
+            <li>
+              <span class="bicon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8l8-5 8 5v13M9 21v-6h6v6" /></svg></span>
+              <div class="bname"><strong>{{ b.contractorName }}</strong><small>★ {{ b.rating || 'New' }}</small></div>
+              <span class="bamt">{{ b.amount | inrShort }}</span>
+              <a routerLink="/builder/projects" class="btn btn-outline btn-small">View</a>
+            </li>
+          }
+        </ul>
+      } @else {
+        <p class="muted empty-note">No bids yet for this project.</p>
+      }
+    </section>
+
+    <!-- site view -->
+    <section class="card site">
+      <h2 class="card-title"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" /><circle cx="12" cy="9" r="2.5" /></svg> Site View (3D)</h2>
+      <div class="site-stage">
+        <app-building-viewer view="site" [floors]="model().floors" [width]="model().width" [depth]="model().depth" [floorHeight]="model().floorHeight" />
+      </div>
+      <a routerLink="/builder/modeling" [queryParams]="{ id: p.id }" class="btn btn-outline btn-small explore">Explore 3D →</a>
+    </section>
+  </div>
+} @else {
+  <div class="empty-dash">
+    <h1>Welcome, {{ auth.user()?.name }} 👋</h1>
+    <p class="muted">You have no projects yet. Add your first project to see its 3D model, progress and bids here.</p>
+    <a routerLink="/builder/projects/new" class="btn btn-primary">Add project</a>
+  </div>
+}

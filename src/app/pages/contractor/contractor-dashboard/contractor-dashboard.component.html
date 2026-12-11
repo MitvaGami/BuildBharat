@@ -1,0 +1,83 @@
+<h1>Contractor Dashboard</h1>
+<p class="sub">Find projects, place bids and track your work.</p>
+
+<div class="stats">
+  <div class="stat">
+    <span class="sicon"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8M5 10v10h14V10M10 20v-6h4v6" /></svg></span>
+    <div><b>{{ stats().open }}</b><span>Open Projects</span></div>
+  </div>
+  <div class="stat">
+    <span class="sicon"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l9 9-8 8-9-9ZM7.5 8.5h.01" /></svg></span>
+    <div><b>{{ stats().bids }}</b><span>My Bids</span></div>
+  </div>
+  <div class="stat">
+    <span class="sicon"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg></span>
+    <div><b>{{ stats().pending }}</b><span>Pending</span></div>
+  </div>
+  <div class="stat">
+    <span class="sicon"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4ZM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3" /></svg></span>
+    <div><b>{{ stats().won }}</b><span>Projects Won</span></div>
+  </div>
+</div>
+
+<div class="grid">
+  <!-- recent projects -->
+  <section class="card">
+    <div class="card-head">
+      <h2><span class="hicon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V4h9v17M13 9h7v12M8 8h1M8 12h1M8 16h1M16 13h1M16 17h1M3 21h18" /></svg></span> Recent Projects</h2>
+      <a routerLink="/contractor/projects" class="link">View All →</a>
+    </div>
+
+    @if (recent().length) {
+      <ul class="rows">
+        @for (p of recent(); track p.id) {
+          <li class="row">
+            @if (p.model?.elevationImage; as img) {
+              <img class="thumb" [src]="img" alt="">
+            } @else {
+              <span class="thumb ph" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V4h9v17M13 9h7v12M8 8h1M8 12h1M8 16h1M16 13h1M16 17h1M3 21h18" /></svg></span>
+            }
+            <div class="info">
+              <strong>{{ p.name }}</strong>
+              <small><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" /><circle cx="12" cy="9" r="2.5" /></svg> {{ p.location }}</small>
+            </div>
+            <span class="size">{{ p.area | number }} sq ft • {{ p.totalFlats }} flats</span>
+            <span class="amount">{{ p.quotation | inrShort }}</span>
+            <a [routerLink]="['/contractor/projects', p.id, 'bid']" class="btn btn-outline btn-small">{{ p.myBid ? 'Edit Bid' : 'Place Bid' }}</a>
+          </li>
+        }
+      </ul>
+    } @else {
+      <p class="empty">No open projects right now. Check back soon.</p>
+    }
+  </section>
+
+  <!-- assigned work -->
+  <section class="card">
+    <div class="card-head">
+      <h2><span class="hicon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18h20M4 18v-2a8 8 0 0 1 16 0v2M12 8v8" /></svg></span> My Assigned Work</h2>
+      <a routerLink="/contractor/assigned" class="link">Post update →</a>
+    </div>
+
+    @if (assigned().length) {
+      <ul class="rows">
+        @for (p of assigned(); track p.id) {
+          <li class="row work">
+            @if (p.model?.elevationImage; as img) {
+              <img class="thumb" [src]="img" alt="">
+            } @else {
+              <span class="thumb ph" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V4h9v17M13 9h7v12M8 8h1M8 12h1M8 16h1M16 13h1M16 17h1M3 21h18" /></svg></span>
+            }
+            <div class="info grow">
+              <div class="line"><strong>{{ p.name }}</strong><b class="pct">{{ p.percentComplete }}%</b></div>
+              <small><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" /><circle cx="12" cy="9" r="2.5" /></svg> {{ p.location }}</small>
+              <div class="progress" role="progressbar" [attr.aria-valuenow]="p.percentComplete" aria-valuemin="0" aria-valuemax="100"><i [style.width.%]="p.percentComplete"></i></div>
+            </div>
+          </li>
+        }
+      </ul>
+    } @else {
+      <p class="empty">No assigned projects yet. Place bids and the admin will assign the best contractor.</p>
+    }
+  </section>
+</div>

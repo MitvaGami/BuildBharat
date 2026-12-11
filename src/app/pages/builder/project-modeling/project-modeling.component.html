@@ -1,0 +1,56 @@
+<h1>3D Modeling</h1>
+<p class="lead">Upload the front elevation of your building and enter its size. We build a 3D model you can rotate and show on your dashboard.</p>
+
+@if (mine().length) {
+  <div class="layout">
+    <section class="card stage-card">
+      <div class="stage">
+        <app-building-viewer [elevation]="elevation()" [floors]="floors" [width]="width" [depth]="depth"
+                             [floorHeight]="floorHeight" [mode]="mode" [layers]="layers" />
+        <div class="modes" role="group" aria-label="View mode">
+          @for (m of modes; track m.key) {
+            <button type="button" [class.on]="mode === m.key" (click)="setMode(m.key)">{{ m.label }}</button>
+          }
+        </div>
+      </div>
+      <p class="note">This is a visual model made from your elevation and sizes. It is not a construction drawing and it is not used for quantities or pricing.</p>
+    </section>
+
+    <section class="card panel">
+      <div class="field">
+        <label for="project">Project</label>
+        <select id="project" [ngModel]="projectId()" (ngModelChange)="pick($event)">
+          @for (p of mine(); track p.id) { <option [value]="p.id">{{ p.name }}</option> }
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="file">Front elevation image</label>
+        <label class="drop" for="file">
+          @if (elevation(); as img) { <img [src]="img" alt="Uploaded elevation"> }
+          @else { <span>Click to choose a JPG or PNG</span> }
+        </label>
+        <input id="file" class="file" type="file" accept="image/*" (change)="onFile($event)">
+        <small class="muted">Use a straight-on front view, cropped to the edges of the building.</small>
+        @if (elevation()) { <button type="button" class="btn btn-outline btn-small remove" (click)="removeImage()">Remove image</button> }
+      </div>
+
+      <div class="row-2">
+        <div class="field"><label for="floors">Floors</label><input id="floors" type="number" min="1" max="80" [(ngModel)]="floors"></div>
+        <div class="field"><label for="fh">Floor height (m)</label><input id="fh" type="number" min="2.4" max="6" step="0.1" [(ngModel)]="floorHeight"></div>
+        <div class="field"><label for="w">Width, front (m)</label><input id="w" type="number" min="6" max="200" [(ngModel)]="width"></div>
+        <div class="field"><label for="d">Depth (m)</label><input id="d" type="number" min="6" max="200" [(ngModel)]="depth"></div>
+      </div>
+
+      @if (error()) { <p class="error">{{ error() }}</p> }
+      @if (message()) { <p class="success note">{{ message() }}</p> }
+
+      <div class="actions">
+        <button type="button" class="btn btn-primary" (click)="save()">Save model</button>
+        <a routerLink="/builder/dashboard" class="btn btn-outline">Back to dashboard</a>
+      </div>
+    </section>
+  </div>
+} @else {
+  <div class="empty">You have no projects yet. <a routerLink="/builder/projects/new" class="success">Add a project</a> first, then come back to model it.</div>
+}

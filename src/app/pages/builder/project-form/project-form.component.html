@@ -1,0 +1,42 @@
+<app-sub-nav />
+<section class="page">
+  <div class="container">
+    <h1>{{ id ? 'Edit project' : 'Add project' }}</h1>
+    <p class="lead">Contractors will see these details and the quotation when they place bids.</p>
+
+    <form class="card form-card form-wide" (ngSubmit)="submit()">
+      <div class="field">
+        <label for="name">Project name</label>
+        <input id="name" name="name" [(ngModel)]="form.name">
+      </div>
+      <div class="field">
+        <label for="location">Location</label>
+        <input id="location" name="location" [(ngModel)]="form.location">
+      </div>
+      <div class="row-2">
+        <div class="field">
+          <label for="area">Area (sq ft)</label>
+          <input id="area" name="area" type="number" min="1" [(ngModel)]="form.area">
+        </div>
+        <div class="field">
+          <label for="flats">Total flats</label>
+          <input id="flats" name="flats" type="number" min="1" [(ngModel)]="form.totalFlats">
+        </div>
+      </div>
+      <div class="field">
+        <label for="quotation">Quotation (INR), the amount you offer for the work</label>
+        <input id="quotation" name="quotation" type="number" min="1" [(ngModel)]="form.quotation">
+      </div>
+      <div class="field">
+        <label for="description">Description</label>
+        <textarea id="description" name="description" rows="4" [(ngModel)]="form.description"></textarea>
+      </div>
+
+      @if (error()) { <p class="error">{{ error() }}</p> }
+      <div class="actions">
+        <button type="submit" class="btn btn-primary">{{ id ? 'Save changes' : 'Add project' }}</button>
+        <a routerLink="/builder/projects" class="btn btn-outline">Cancel</a>
+      </div>
+    </form>
+  </div>
+</section>

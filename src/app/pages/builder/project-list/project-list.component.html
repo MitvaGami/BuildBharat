@@ -1,0 +1,306 @@
+<app-sub-nav />
+<section class="page">
+  <div class="container">
+    <div class="page-head">
+      <div>
+        <h1>My projects</h1>
+        <p class="lead">Add, edit or delete projects. Contractors bid on open projects.</p>
+      </div>
+      <button
+        type="button"
+        class="btn btn-primary"
+        (click)="openAdd()">
+        + Add project
+      </button>
+    </div>
+    @if (addingProject()) {
+        <div class="modal-backdrop" (click)="closeAdd()">
+          <section
+            class="edit-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="add-modal-title"
+            (click)="$event.stopPropagation()">
+
+            <div class="modal-header">
+              <div>
+                <span class="modal-eyebrow">PROJECT MANAGEMENT</span>
+                <h2 id="add-modal-title">Add project</h2>
+                <p>Enter your project details to invite contractor bids.</p>
+              </div>
+
+              <button
+                type="button"
+                class="modal-close"
+                aria-label="Close"
+                (click)="closeAdd()">
+                &times;
+              </button>
+            </div>
+
+            <div class="modal-divider"></div>
+
+            <form (ngSubmit)="saveAdd()">
+              <div class="modal-fields">
+
+                <div class="field">
+                  <label for="add-name">Project name</label>
+                  <input
+                    id="add-name"
+                    name="addName"
+                    [(ngModel)]="addForm.name"
+                    required>
+                </div>
+
+                <div class="field">
+                  <label for="add-location">Location</label>
+                  <input
+                    id="add-location"
+                    name="addLocation"
+                    [(ngModel)]="addForm.location"
+                    required>
+                </div>
+
+                <div class="row-2">
+                  <div class="field">
+                    <label for="add-area">Area (sq ft)</label>
+                    <input
+                      id="add-area"
+                      name="addArea"
+                      type="number"
+                      min="1"
+                      [(ngModel)]="addForm.area"
+                      required>
+                  </div>
+
+                  <div class="field">
+                    <label for="add-flats">Total flats</label>
+                    <input
+                      id="add-flats"
+                      name="addFlats"
+                      type="number"
+                      min="1"
+                      [(ngModel)]="addForm.totalFlats"
+                      required>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="add-quotation">Quotation (INR)</label>
+                  <input
+                    id="add-quotation"
+                    name="addQuotation"
+                    type="number"
+                    min="1"
+                    [(ngModel)]="addForm.quotation"
+                    required>
+                </div>
+
+                <div class="field">
+                  <label for="add-description">Description</label>
+                  <textarea
+                    id="add-description"
+                    name="addDescription"
+                    rows="3"
+                    [(ngModel)]="addForm.description">
+                  </textarea>
+                </div>
+
+              </div>
+
+              @if (addError()) {
+                <p class="error">{{ addError() }}</p>
+              }
+
+              <div class="modal-footer">
+                <button
+                  type="button"
+                  class="btn btn-cancel"
+                  (click)="closeAdd()">
+                  Cancel
+                </button>
+
+                <button type="submit" class="btn btn-save">
+                  Add project
+                </button>
+              </div>
+            </form>
+          </section>
+        </div>
+      }
+    @if (rows().length) {
+      
+      @if (editingProject(); as project) {
+        <div class="modal-backdrop" (click)="closeEdit()">
+
+          <section
+            class="edit-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="edit-modal-title"
+            (click)="$event.stopPropagation()">
+
+            <!-- Modal heading -->
+            <div class="modal-header">
+              <div>
+                <span class="modal-eyebrow">PROJECT MANAGEMENT</span>
+                <h2 id="edit-modal-title">Edit project</h2>
+                <p>Update your project information and quotation.</p>
+              </div>
+
+              <button
+                type="button"
+                class="modal-close"
+                aria-label="Close"
+                (click)="closeEdit()">
+                &times;
+              </button>
+            </div>
+
+            <div class="modal-divider"></div>
+
+            <!-- Edit form -->
+            <form (ngSubmit)="saveEdit()">
+
+              <div class="modal-fields">
+
+                <div class="field">
+                  <label for="edit-name">Project name</label>
+                  <input
+                    id="edit-name"
+                    name="editName"
+                    type="text"
+                    [(ngModel)]="editForm.name"
+                    required>
+                </div>
+
+                <div class="field">
+                  <label for="edit-location">Location</label>
+                  <input
+                    id="edit-location"
+                    name="editLocation"
+                    type="text"
+                    [(ngModel)]="editForm.location"
+                    required>
+                </div>
+
+                <div class="row-2">
+                  <div class="field">
+                    <label for="edit-area">Area (sq ft)</label>
+                    <input
+                      id="edit-area"
+                      name="editArea"
+                      type="number"
+                      min="1"
+                      [(ngModel)]="editForm.area">
+                  </div>
+
+                  <div class="field">
+                    <label for="edit-flats">Total flats</label>
+                    <input
+                      id="edit-flats"
+                      name="editFlats"
+                      type="number"
+                      min="1"
+                      [(ngModel)]="editForm.totalFlats">
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="edit-quotation">
+                    Quotation (INR)
+                    <span class="field-hint">Amount offered for the work</span>
+                  </label>
+
+                  <input
+                    id="edit-quotation"
+                    name="editQuotation"
+                    type="number"
+                    min="1"
+                    [(ngModel)]="editForm.quotation">
+                </div>
+
+                <div class="field">
+                  <label for="edit-description">Description</label>
+                  <textarea
+                    id="edit-description"
+                    name="editDescription"
+                    rows="3"
+                    [(ngModel)]="editForm.description">
+                  </textarea>
+                </div>
+
+              </div>
+
+              @if (editError()) {
+                <p class="error">{{ editError() }}</p>
+              }
+
+              <!-- Footer actions -->
+              <div class="modal-footer">
+                <button
+                  type="button"
+                  class="btn btn-cancel"
+                  (click)="closeEdit()">
+                  Cancel
+                </button>
+
+                <button
+                  type="submit"
+                  class="btn btn-save">
+                  Save changes
+                </button>
+              </div>
+
+            </form>
+          </section>
+        </div>
+      }
+
+      <div class="table-wrap" style="margin-top: 28px">
+        <table>
+          <thead>
+            <tr>
+              <th>Project</th><th>Area</th><th>Flats</th><th>Quotation</th>
+              <th>Bids</th><th>Status</th><th>Progress</th><th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (p of rows(); track p.id) {
+              <tr>
+                <td><strong>{{ p.name }}</strong><br><span class="muted">{{ p.location }}</span></td>
+                <td>{{ p.area | number }} sq ft</td>
+                <td>{{ p.totalFlats }}</td>
+                <td>{{ p.quotation | inr }}</td>
+                <td>{{ p.bidCount }}</td>
+                <td><app-status-badge [status]="p.status" /></td>
+                <td>
+                  <div class="progress"><i [style.width.%]="p.percentComplete"></i></div>
+                  <small class="muted">{{ p.percentComplete }}%</small>
+                </td>
+                <td>
+                  @if (p.status === 'OPEN') {
+                    <div class="actions">
+                      <button
+                        type="button"
+                        class="btn btn-outline btn-small"
+                        (click)="openEdit(p)">
+                        Edit
+                      </button>
+                      <button type="button" class="btn btn-danger btn-small" (click)="remove(p)">Delete</button>
+                    </div>
+                  } @else {
+                    <span class="muted">Locked</span>
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Projects can be edited or deleted only while they are open for bids.</p>
+    } @else {
+      <div class="empty" style="margin-top: 28px">No projects yet. Click "Add project" to post your first one.</div>
+    }
+  </div>
+</section>

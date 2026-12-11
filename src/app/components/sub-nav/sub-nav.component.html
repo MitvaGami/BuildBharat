@@ -1,0 +1,9 @@
+@if (links().length) {
+  <div class="bar">
+    <nav class="container tabs" aria-label="Dashboard">
+      @for (l of links(); track l.path) {
+        <a [routerLink]="l.path" routerLinkActive="active">{{ l.label }}</a>
+      }
+    </nav>
+  </div>
+}

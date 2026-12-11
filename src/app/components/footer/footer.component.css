@@ -1,0 +1,8 @@
+.footer { background: var(--bg-soft); border-top: 1px solid var(--border); padding: 40px 0 24px; }
+.inner { display: flex; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+.logo { color: var(--accent); font-size: 1.3rem; }
+p { color: var(--muted); margin: 6px 0 0; }
+nav { display: flex; gap: 24px; align-items: flex-start; }
+nav a { color: var(--muted); }
+nav a:hover { color: var(--text); }
+.copy { margin-top: 32px; font-size: 0.85rem; }

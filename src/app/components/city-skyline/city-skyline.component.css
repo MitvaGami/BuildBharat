@@ -1,0 +1,41 @@
+:host {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: clamp(240px, 23.6vw, 560px);   /* keeps the drawing's proportions on wide screens */
+  pointer-events: none;
+}
+.sky { display: block; width: 100%; height: 100%; }
+
+.sun { fill: rgba(255, 178, 122, 0.14); stroke: rgba(255, 178, 122, 0.3); stroke-width: 1; animation: fade 1.4s ease both; }
+.far-hills { fill: rgba(255, 178, 122, 0.04); stroke: rgba(255, 178, 122, 0.2); stroke-width: 1; vector-effect: non-scaling-stroke; animation: fade 1.2s ease both; }
+
+.birds { fill: none; stroke: #ffb27a; stroke-width: 1.2; stroke-linecap: round; opacity: 0.8; animation: fade 1s ease 2.4s both; }
+
+/* every building is an outline that grows up from the ground, left to right */
+.tower { transform-box: fill-box; transform-origin: 50% 100%; animation: rise 1.3s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.body { fill: #16100c; stroke: #ffb27a; stroke-width: 1.2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.dim .body { stroke-opacity: 0.5; }
+.lines { fill: none; stroke: #ffb27a; stroke-opacity: 0.4; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.dim .lines { stroke-opacity: 0.22; }
+
+/* crane and the unfinished building appear last */
+.site { animation: fade 1s ease 3.3s both; }
+.crane { fill: none; stroke: #ffb27a; stroke-width: 1.2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+
+.hill {
+  fill: #120b08;
+  stroke: #ffb27a;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 0 5px rgba(255, 178, 122, 0.65));
+}
+
+@keyframes rise { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+@media (max-width: 900px) { .birds { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .tower, .site, .sun, .far-hills, .birds { animation: none; }
+}

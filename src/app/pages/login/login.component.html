@@ -1,0 +1,59 @@
+
+<section class="login-page">
+  <div class="login-card">
+
+    <div class="login-brand">
+      <img src="/build-bharat-logo.png" alt="Build Bharat">
+      <span>Build Bharat</span>
+    </div>
+
+    <div class="login-heading">
+      <span class="eyebrow">BUILDER & CONTRACTOR PORTAL</span>
+      <h1>Welcome back</h1>
+      <p>Sign in to continue to your dashboard.</p>
+    </div>
+
+    <form (ngSubmit)="submit()">
+
+      <div class="field">
+        <label for="email">Email address</label>
+        <input id="email" name="email" type="email"
+          placeholder="Enter your email"
+          [(ngModel)]="email" required>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password"
+          placeholder="Enter your password"
+          [(ngModel)]="password" required>
+      </div>
+
+      <div class="field">
+        <label for="role">Login as</label>
+        <select id="role" name="role" [(ngModel)]="role">
+          <option value="BUILDER">Builder</option>
+          <option value="CONTRACTOR">Contractor</option>
+          <option value="ADMIN">Super admin</option>
+        </select>
+      </div>
+
+      <button type="submit" class="login-btn">Login to your account →</button>
+
+    </form>
+
+    <p class="register">
+      Don't have an account?
+      <a routerLink="/register">Create account</a>
+    </p>
+
+    <div class="demo-note">
+      <strong>Demo access</strong>
+      <p>Builder: builder@demo.com</p>
+      <p>Contractor: ravi@contractor.com</p>
+      <p>Admin: admin@demo.com</p>
+      <small>Any password works in demo mode.</small>
+    </div>
+
+  </div>
+</section>

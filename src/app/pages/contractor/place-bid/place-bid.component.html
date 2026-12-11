@@ -1,0 +1,167 @@
+
+<app-sub-nav />
+
+<section class="page">
+  <div class="container">
+
+    @if (project(); as p) {
+
+      <!-- Page heading -->
+      <div class="page-header">
+        <div>
+          <span class="eyebrow">PROJECT OPPORTUNITY</span>
+          <h1>{{ existing ? 'Edit your bid' : 'Place a bid' }}</h1>
+          <p class="lead">
+            Submit your quotation and proposed completion timeline.
+          </p>
+        </div>
+
+        <span class="project-status">Open for bidding</span>
+      </div>
+
+      <div class="two-col">
+
+        <!-- Project information -->
+        <article class="project-card">
+
+          <div class="card-heading">
+            <div class="heading-icon">⌂</div>
+            <div>
+              <span class="section-label">PROJECT DETAILS</span>
+              <h2>{{ p.name }}</h2>
+              <p class="project-location">{{ p.location }}</p>
+            </div>
+          </div>
+
+          <div class="project-stats">
+            <div class="stat">
+              <span>Project area</span>
+              <strong>{{ p.area | number }} sq ft</strong>
+            </div>
+
+            <div class="stat">
+              <span>Total flats</span>
+              <strong>{{ p.totalFlats }}</strong>
+            </div>
+          </div>
+
+          <div class="quotation-box">
+            <span>Builder's quotation</span>
+            <strong>{{ p.quotation | inr }}</strong>
+            <small>Maximum permitted bid amount</small>
+          </div>
+
+          @if (p.description) {
+            <div class="description">
+              <h3>About this project</h3>
+              <p>{{ p.description }}</p>
+            </div>
+          }
+
+          <div class="info-note">
+            <span class="note-icon">i</span>
+            <p>
+              Review the project details carefully before submitting
+              your quotation.
+            </p>
+          </div>
+
+        </article>
+
+        <!-- Bid form -->
+        <form class="bid-card" (ngSubmit)="submit()">
+
+          <div class="form-heading">
+            <span class="section-label">YOUR PROPOSAL</span>
+            <h2>{{ existing ? 'Update your quotation' : 'Submit your quotation' }}</h2>
+            <p>Enter your offer and estimated project duration.</p>
+          </div>
+
+          <div class="field">
+            <label for="amount">Your bid amount (INR)</label>
+
+            <div class="input-wrapper">
+              <span class="input-prefix">₹</span>
+              <input
+                id="amount"
+                name="amount"
+                type="number"
+                min="1"
+                [max]="p.quotation"
+                placeholder="Enter your quotation"
+                [(ngModel)]="amount">
+            </div>
+
+            <small class="field-hint">
+              Maximum quotation: {{ p.quotation | inr }}
+            </small>
+          </div>
+
+          <div class="field">
+            <label for="days">Estimated completion time</label>
+
+            <div class="input-wrapper">
+              <input
+                id="days"
+                name="days"
+                type="number"
+                min="1"
+                placeholder="Enter number of days"
+                [(ngModel)]="days">
+              <span class="input-suffix">Days</span>
+            </div>
+
+            <small class="field-hint">
+              Provide a realistic project completion timeline.
+            </small>
+          </div>
+
+          <div class="field">
+            <label for="note">Note to admin <span>(Optional)</span></label>
+
+            <textarea
+              id="note"
+              name="note"
+              rows="5"
+              placeholder="Describe your experience, team, equipment or execution plan..."
+              [(ngModel)]="note">
+            </textarea>
+          </div>
+
+          @if (error()) {
+            <p class="error">{{ error() }}</p>
+          }
+
+          <div class="form-footer">
+            <a routerLink="/contractor/projects" class="btn btn-outline">
+              Cancel
+            </a>
+
+            <button type="submit" class="btn btn-primary">
+              {{ existing ? 'Update bid' : 'Submit bid' }}
+              <span>→</span>
+            </button>
+          </div>
+
+          <p class="footer-note">
+            Please verify your quotation before submitting.
+          </p>
+
+        </form>
+
+      </div>
+
+    } @else {
+
+      <div class="empty">
+        <h2>Project unavailable</h2>
+        <p>This project is no longer open for bids.</p>
+        <a routerLink="/contractor/projects" class="btn btn-outline">
+          Browse projects
+        </a>
+      </div>
+
+    }
+
+  </div>
+</section>

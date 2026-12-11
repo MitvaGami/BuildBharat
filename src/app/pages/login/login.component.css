@@ -1,0 +1,151 @@
+
+:host {
+  display: block;
+}
+
+.login-page {
+  min-height: calc(100vh - 60px);
+  display: grid;
+  place-items: center;
+  padding: 35px 18px;
+  background:
+    radial-gradient(ellipse at 50% 35%, #352219 0%, #160e0b 65%);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 34px;
+  border: 1px solid rgba(190, 139, 94, 0.28);
+  border-radius: 15px;
+  background: #211712;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.login-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 35px;
+  color: #f5eee8;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.login-brand img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.eyebrow {
+  color: #d5a071;
+  font-size: 10px;
+  letter-spacing: 1.3px;
+  font-weight: 700;
+}
+
+.login-heading h1 {
+  margin: 10px 0;
+  color: #f5eee8;
+  font-size: 32px;
+}
+
+.login-heading p {
+  margin-bottom: 27px;
+  color: #b9a99c;
+  font-size: 14px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 19px;
+}
+
+.field label {
+  color: #e8d7c9;
+  font-size: 13px;
+}
+
+.field input,
+.field select {
+  box-sizing: border-box;
+  width: 100%;
+  height: 47px;
+  padding: 0 13px;
+  border: 1px solid rgba(190, 139, 94, 0.25);
+  border-radius: 7px;
+  outline: none;
+  background: #19110e;
+  color: #f5eee8;
+  font: inherit;
+  font-size: 14px;
+}
+
+.field input:focus,
+.field select:focus {
+  border-color: #d5a071;
+}
+
+.field input::placeholder {
+  color: #77685e;
+}
+
+.login-btn {
+  width: 100%;
+  height: 47px;
+  margin-top: 5px;
+  border: none;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #e1ae7e, #bd895f);
+  color: #21150f;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.login-btn:hover {
+  filter: brightness(1.1);
+}
+
+.register {
+  margin: 22px 0;
+  color: #b9a99c;
+  text-align: center;
+  font-size: 13px;
+}
+
+.register a {
+  color: #e6ad7c;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.demo-note {
+  padding: 14px;
+  border: 1px solid rgba(190, 139, 94, 0.16);
+  border-radius: 8px;
+  background: rgba(190, 139, 94, 0.06);
+  color: #b9a99c;
+  font-size: 12px;
+}
+
+.demo-note strong {
+  color: #e6ad7c;
+}
+
+.demo-note p {
+  margin: 7px 0;
+}
+
+.demo-note small {
+  color: #88786d;
+}
+
+@media (max-width: 480px) {
+  .login-card {
+    padding: 24px 20px;
+  }
+}

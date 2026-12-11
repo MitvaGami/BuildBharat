@@ -1,0 +1,30 @@
+<section class="hero">
+  <app-city-skyline />
+  <div class="container hero-content">
+    <p class="eyebrow">Builder and contractor marketplace</p>
+    <h1>Every great city begins with a <span>single building.</span></h1>
+    <p class="lead">Build Bharat connects builders with trusted contractors. Post a project, compare bids, build with confidence.</p>
+    <div class="actions">
+      <a routerLink="/register" [queryParams]="{ role: 'BUILDER' }" class="btn btn-primary">I am a builder</a>
+      <a routerLink="/register" [queryParams]="{ role: 'CONTRACTOR' }" class="btn btn-semioutline">I am a contractor</a>
+    </div>
+  </div>
+</section>
+
+<section class="container how">
+  <h2>How it works</h2>
+  <div class="grid">
+    <article class="card">
+      <h3>1. Builder posts a project</h3>
+      <p>Add the project name, area, flats and the quotation you will offer for the work.</p>
+    </article>
+    <article class="card">
+      <h3>2. Contractors place bids</h3>
+      <p>Verified contractors review the project details and submit their bids.</p>
+    </article>
+    <article class="card">
+      <h3>3. Best contractor is assigned</h3>
+      <p>Our admin team compares bids and reviews, then selects one contractor for the project.</p>
+    </article>
+  </div>
+</section>

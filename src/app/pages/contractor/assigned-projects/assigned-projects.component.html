@@ -1,0 +1,41 @@
+<app-sub-nav />
+<section class="page">
+  <div class="container">
+    <h1>Assigned work</h1>
+    <p class="lead">Post progress updates. The builder sees them live on their dashboard.</p>
+
+    @if (assigned().length) {
+      <div class="grid">
+        @for (p of assigned(); track p.id) {
+          <article class="card">
+            <div class="card-head"><h3>{{ p.name }}</h3><app-status-badge [status]="p.status" /></div>
+            <p class="muted">{{ p.location }}, {{ p.totalFlats }} flats</p>
+            <div class="progress"><i [style.width.%]="p.percentComplete"></i></div>
+            <small class="muted">{{ p.percentComplete }}% complete</small>
+
+            @if (p.status !== 'COMPLETED') {
+              <form (ngSubmit)="post(p)" style="margin-top: 18px">
+                <div class="field">
+                  <label [for]="'m' + p.id">Progress update</label>
+                  <textarea [id]="'m' + p.id" [name]="'m' + p.id" rows="2"
+                            [ngModel]="draftOf(p).message" (ngModelChange)="setMessage(p, $event)"></textarea>
+                </div>
+                <div class="field">
+                  <label [for]="'p' + p.id">Percent complete (0 to 100)</label>
+                  <input [id]="'p' + p.id" [name]="'p' + p.id" type="number" min="0" max="100"
+                         [ngModel]="draftOf(p).percent" (ngModelChange)="setPercent(p, $event)">
+                </div>
+                @if (errors()[p.id]) { <p class="error">{{ errors()[p.id] }}</p> }
+                <button type="submit" class="btn btn-primary btn-small">Post update</button>
+              </form>
+            } @else {
+              <p class="note success">Project completed.</p>
+            }
+          </article>
+        }
+      </div>
+    } @else {
+      <div class="empty" style="margin-top: 28px">No assigned projects yet.</div>
+    }
+  </div>
+</section>
