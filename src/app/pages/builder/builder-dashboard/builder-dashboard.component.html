@@ -13,38 +13,35 @@
   </div>
 
   <div class="top-grid">
-    <!-- 3D model -->
-    <section class="card viewer" #viewerCard>
+    <!-- project overview -->
+    <section class="card overview">
       <div class="card-top">
         <span class="ticon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8l8-5 8 5v13M9 21v-6h6v6" /></svg></span>
         <div class="ttl">
           <select class="proj-select" aria-label="Project" (change)="selectedId.set($any($event.target).value)">
             @for (x of mine(); track x.id) { <option [value]="x.id" [selected]="x.id === p.id">{{ x.name }}</option> }
           </select>
-          <small>{{ p.location }} | {{ model().floors }} floors</small>
+          <small>{{ p.location }}</small>
         </div>
-        <a routerLink="/builder/modeling" [queryParams]="{ id: p.id }" class="btn btn-outline btn-small">Edit 3D model</a>
-        <button type="button" class="icon-btn" aria-label="Full screen" (click)="fullscreen()">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
-        </button>
+        <app-status-badge [status]="p.status" />
       </div>
 
-      <div class="stage">
-        <app-building-viewer [elevation]="model().elevation" [floors]="model().floors" [width]="model().width"
-                             [depth]="model().depth" [floorHeight]="model().floorHeight" [mode]="mode()" [layers]="layers()" />
-        @if (!model().custom) {
-          <p class="hint">Showing a sample facade. <a routerLink="/builder/modeling" [queryParams]="{ id: p.id }">Upload an elevation</a> to see your own building.</p>
+      <ul class="facts">
+        <li><span>Area</span><b>{{ p.area | number }} sq ft</b></li>
+        <li><span>Total flats</span><b>{{ p.totalFlats }}</b></li>
+        <li><span>Builder quotation</span><b>{{ p.quotation | inrShort }}</b></li>
+        <li><span>Committed to contractor</span><b>{{ winning()?.amount | inrShort }}</b></li>
+        <li><span>Contractor</span><b>{{ winning()?.contractorName ?? 'Not assigned yet' }}</b></li>
+        <li><span>Bids received</span><b>{{ projectBids().length }}</b></li>
+      </ul>
+      @if (p.description) { <p class="desc">{{ p.description }}</p> }
+
+      <div class="actions">
+        @if (p.status === 'OPEN') {
+          <a [routerLink]="['/builder/projects', p.id, 'edit']" class="btn btn-outline btn-small">Edit project</a>
         }
-        <div class="layers" role="group" aria-label="Layers">
-          @for (l of layerList; track l.key) {
-            <label><input type="checkbox" [checked]="layers()[l.key]" (change)="toggle(l.key)"> {{ l.label }}</label>
-          }
-        </div>
-        <div class="modes" role="group" aria-label="View mode">
-          @for (m of modes; track m.key) {
-            <button type="button" [class.on]="mode() === m.key" (click)="setMode(m.key)">{{ m.label }}</button>
-          }
-        </div>
+        <a routerLink="/builder/projects" class="btn btn-outline btn-small">All projects</a>
+        <a routerLink="/builder/projects/new" class="btn btn-primary btn-small">Add project</a>
       </div>
     </section>
 
@@ -128,14 +125,6 @@
       }
     </section>
 
-    <!-- site view -->
-    <section class="card site">
-      <h2 class="card-title"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" /><circle cx="12" cy="9" r="2.5" /></svg> Site View (3D)</h2>
-      <div class="site-stage">
-        <app-building-viewer view="site" [floors]="model().floors" [width]="model().width" [depth]="model().depth" [floorHeight]="model().floorHeight" />
-      </div>
-      <a routerLink="/builder/modeling" [queryParams]="{ id: p.id }" class="btn btn-outline btn-small explore">Explore 3D →</a>
-    </section>
   </div>
 } @else {
   <div class="empty-dash">

@@ -5,7 +5,15 @@
   <title>Build Bharat | Builders meet contractors</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="dark light">
+  <script>
+    (function () {
+      var t = 'dark';
+      try { var s = localStorage.getItem('buildbharat_theme'); if (s === 'light' || s === 'dark') t = s; } catch (e) {}
+      document.documentElement.setAttribute('data-theme', t);
+      document.documentElement.style.colorScheme = t;
+    })();
+  </script>
 </head>
 <body>
   <app-root></app-root>

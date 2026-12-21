@@ -1,13 +1,14 @@
-import { Component, computed, inject } from '@angular/core';
+﻿import { Component, computed, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { AuthService } from '../../../services/auth.service';
 
+import { ThemeToggleComponent } from '../../../components/theme-toggle/theme-toggle.component';
 interface NavItem { label: string; path?: string; icon: string; }
 
 @Component({
   selector: 'app-builder-shell',
   standalone: true,
-  imports: [RouterLink, RouterLinkActive, RouterOutlet],
+  imports: [ThemeToggleComponent, RouterLink, RouterLinkActive, RouterOutlet],
   templateUrl: './builder-shell.component.html',
   styleUrl: './builder-shell.component.css'
 })
@@ -19,7 +20,6 @@ export class BuilderShellComponent {
   items: NavItem[] = [
     { label: 'Dashboard', path: '/builder/dashboard', icon: 'M12 2 3 7l9 5 9-5-9-5ZM3 12l9 5 9-5M3 17l9 5 9-5' },
     { label: 'Projects', path: '/builder/projects', icon: 'M4 21V8l8-5 8 5v13M9 21v-6h6v6M9 11h.01M15 11h.01' },
-    { label: '3D Modeling', path: '/builder/modeling', icon: 'M12 2 3 7v10l9 5 9-5V7l-9-5ZM3 7l9 5 9-5M12 12v10' },
     { label: 'Profile', path: '/builder/profile', icon: 'M20 21a8 8 0 0 0-16 0M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8' },
     { label: 'Bidding', icon: 'M3 12V4h8l9 9-8 8-9-9Z' },
     { label: 'Progress tracking', icon: 'M3 3v18h18M7 14l4-4 3 3 5-6' },

@@ -18,6 +18,7 @@
       <a routerLink="/services" routerLinkActive="active" (click)="close()">Services</a>
       <a routerLink="/contact-us" routerLinkActive="active" (click)="close()">Contact us</a>
 
+      <app-theme-toggle />
       @if (auth.isLoggedIn()) {
         <a [routerLink]="auth.homeRoute()" routerLinkActive="active" (click)="close()">Dashboard</a>
         @if (auth.profileRoute(); as profile) {

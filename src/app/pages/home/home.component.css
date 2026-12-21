@@ -11,8 +11,55 @@
 .eyebrow { color: var(--accent); letter-spacing: 0.14em; text-transform: uppercase; font-size: 0.8rem; margin: 0; }
 h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: 1.1; margin: 16px auto 0; max-width: 860px; }
 h1 span { color: var(--accent); }
-.lead { margin: 18px auto 0; color: #e7cdb8; }
+.lead { margin: 18px auto 0; color: var(--text-soft); }
 .actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 28px; }
 
 .how { padding: 80px 0 96px; }
 .how h2 { font-size: 1.8rem; margin: 0; }
+
+/* ================= LIGHT THEME - HOMEPAGE ================= */
+
+:host-context(html[data-theme='light']) .hero {
+  background: linear-gradient(
+    180deg,
+    #F8F1E8 0%,
+    #F1E5D7 55%,
+    #E8D2BC 100%
+  );
+}
+
+:host-context(html[data-theme='light']) .hero .eyebrow {
+  color: #A85D2D;
+}
+
+:host-context(html[data-theme='light']) .hero h1 {
+  color: #352619;
+}
+
+:host-context(html[data-theme='light']) .hero h1 span {
+  color: #A85D2D;
+}
+
+:host-context(html[data-theme='light']) .hero .lead {
+  color: #705B49;
+}
+
+:host-context(html[data-theme='light']) .hero .btn-outline,
+:host-context(html[data-theme='light']) .hero .btn-semioutline {
+  color: #754421;
+  border-color: #A85D2D;
+  background: rgba(255, 250, 244, 0.65);
+}
+
+:host-context(html[data-theme='light']) .hero .btn-outline:hover,
+:host-context(html[data-theme='light']) .hero .btn-semioutline:hover {
+  background: #E9D5C0;
+}
+
+:host-context(html[data-theme='light']) .how {
+  background: #F4EDE3;
+}
+
+:host-context(html[data-theme='light']) .how h2 {
+  color: #352619;
+}

@@ -1,7 +1,7 @@
-import { DatePipe } from '@angular/common';
-import { Component, ElementRef, ViewChild, computed, inject, signal } from '@angular/core';
+import { DatePipe, DecimalPipe } from '@angular/common';
+import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { BuildingViewerComponent, Layers, ViewMode } from '../../../components/building-viewer/building-viewer.component';
+import { StatusBadgeComponent } from '../../../components/status-badge/status-badge.component';
 import { InrShortPipe } from '../../../pipes/inr-short.pipe';
 import { AuthService } from '../../../services/auth.service';
 import { BidService } from '../../../services/bid.service';
@@ -21,7 +21,7 @@ const CIRCUMFERENCE = 2 * Math.PI * 54;
 @Component({
   selector: 'app-builder-dashboard',
   standalone: true,
-  imports: [RouterLink, DatePipe, InrShortPipe, BuildingViewerComponent],
+  imports: [RouterLink, DatePipe, DecimalPipe, InrShortPipe, StatusBadgeComponent],
   templateUrl: './builder-dashboard.component.html',
   styleUrl: './builder-dashboard.component.css'
 })
@@ -30,33 +30,11 @@ export class BuilderDashboardComponent {
   private projects = inject(ProjectService);
   private bids = inject(BidService);
 
-  @ViewChild('viewerCard') viewerCard?: ElementRef<HTMLElement>;
-
   mine = computed(() => this.projects.forBuilder(this.auth.user()?.email ?? ''));
   selectedId = signal<string | null>(null);
   selected = computed(() => {
     const list = this.mine();
     return list.find((p) => p.id === this.selectedId()) ?? list.find((p) => p.status !== 'COMPLETED') ?? list[0];
-  });
-
-  mode = signal<ViewMode>('realistic');
-  layers = signal<Layers>({ architecture: true, structure: true, mep: false, site: true });
-  readonly modes: { key: ViewMode; label: string }[] = [
-    { key: 'realistic', label: 'Realistic' }, { key: 'wireframe', label: 'Wireframe' },
-    { key: 'structural', label: 'Structural' }, { key: 'mep', label: 'MEP' }
-  ];
-  readonly layerList: { key: keyof Layers; label: string }[] = [
-    { key: 'architecture', label: 'Architecture' }, { key: 'structure', label: 'Structure' },
-    { key: 'mep', label: 'MEP' }, { key: 'site', label: 'Site & Landscape' }
-  ];
-
-  /** Settings for the 3D model. Falls back to a sample building until the builder uploads an elevation. */
-  model = computed(() => {
-    const m = this.selected()?.model;
-    return {
-      floors: m?.floors ?? 12, width: m?.width ?? 30, depth: m?.depth ?? 24, floorHeight: m?.floorHeight ?? 3.2,
-      elevation: m?.elevationImage ?? null, custom: !!m?.elevationImage
-    };
   });
 
   // ---- top numbers
@@ -113,17 +91,4 @@ export class BuilderDashboardComponent {
     const line = pts.length > 1 ? 'M' + xy.join('L') : 'M0 86L300 86';
     return { line, area: `${line}L300 90L0 90Z` };
   });
-
-  // ---- actions
-  setMode(m: ViewMode): void {
-    this.mode.set(m);
-    if (m === 'structural') this.layers.update((l) => ({ ...l, structure: true }));
-    if (m === 'mep') this.layers.update((l) => ({ ...l, mep: true }));
-  }
-  toggle(key: keyof Layers): void {
-    this.layers.update((l) => ({ ...l, [key]: !l[key] }));
-  }
-  fullscreen(): void {
-    this.viewerCard?.nativeElement.requestFullscreen?.();
-  }
 }

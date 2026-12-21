@@ -4,12 +4,13 @@ import { AuthService } from '../../../services/auth.service';
 import { BidService } from '../../../services/bid.service';
 import { ProjectService } from '../../../services/project.service';
 
+import { ThemeToggleComponent } from '../../../components/theme-toggle/theme-toggle.component';
 interface NavItem { label: string; path?: string; icon: string; }
 
 @Component({
   selector: 'app-admin-shell',
   standalone: true,
-  imports: [RouterLink, RouterLinkActive, RouterOutlet],
+  imports: [ThemeToggleComponent, RouterLink, RouterLinkActive, RouterOutlet],
   templateUrl: './admin-shell.component.html',
   styleUrl: './admin-shell.component.css'
 })

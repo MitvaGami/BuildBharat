@@ -2,10 +2,11 @@ import { Component, computed, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { AuthService } from '../../../services/auth.service';
 
+import { ThemeToggleComponent } from '../../../components/theme-toggle/theme-toggle.component';
 @Component({
   selector: 'app-contractor-shell',
   standalone: true,
-  imports: [RouterLink, RouterLinkActive, RouterOutlet],
+  imports: [ThemeToggleComponent, RouterLink, RouterLinkActive, RouterOutlet],
   templateUrl: './contractor-shell.component.html',
   styleUrl: './contractor-shell.component.css'
 })

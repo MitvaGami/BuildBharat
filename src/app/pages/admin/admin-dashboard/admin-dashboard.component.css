@@ -25,8 +25,8 @@ h1 {
   align-items: center;
   gap: 16px;
   padding: 20px;
-  background: #1b130f;
-  border: 1px solid rgba(255, 178, 122, 0.16);
+  background: var(--card);
+  border: 1px solid rgba(var(--accent-rgb), 0.16);
   border-radius: 12px;
 }
 
@@ -37,7 +37,7 @@ h1 {
   height: 54px;
   flex-shrink: 0;
   border-radius: 12px;
-  background: rgba(255, 178, 122, 0.12);
+  background: rgba(var(--accent-rgb), 0.12);
   color: var(--accent);
 }
 
@@ -76,8 +76,8 @@ h1 {
   align-items: center;
   padding: 0 14px;
   min-width: 260px;
-  background: #1b130f;
-  border: 1px solid rgba(255, 178, 122, 0.22);
+  background: var(--card);
+  border: 1px solid rgba(var(--accent-rgb), 0.22);
   border-radius: 10px;
 }
 
@@ -98,8 +98,8 @@ h1 {
 
 select {
   padding: 12px 14px;
-  background: #1b130f;
-  border: 1px solid rgba(255, 178, 122, 0.22);
+  background: var(--card);
+  border: 1px solid rgba(var(--accent-rgb), 0.22);
   border-radius: 10px;
   color: var(--text);
   cursor: pointer;
@@ -107,8 +107,8 @@ select {
 
 /* Table */
 .table-card {
-  background: #1b130f;
-  border: 1px solid rgba(255, 178, 122, 0.16);
+  background: var(--card);
+  border: 1px solid rgba(var(--accent-rgb), 0.16);
   border-radius: 12px;
   overflow: hidden;
 }
@@ -126,7 +126,7 @@ table {
 th {
   padding: 16px 18px;
   text-align: left;
-  background: #21160f;
+  background: var(--table-head);
   color: var(--accent);
   font-size: 0.78rem;
   text-transform: uppercase;
@@ -134,7 +134,7 @@ th {
 
 td {
   padding: 14px 18px;
-  border-top: 1px solid rgba(255, 178, 122, 0.1);
+  border-top: 1px solid rgba(var(--accent-rgb), 0.1);
   vertical-align: middle;
 }
 
@@ -171,7 +171,7 @@ td {
   display: grid;
   place-items: center;
   color: var(--accent);
-  border: 1px solid rgba(255, 178, 122, 0.2);
+  border: 1px solid rgba(var(--accent-rgb), 0.2);
 }
 
 .pname {

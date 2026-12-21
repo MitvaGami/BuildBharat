@@ -3,13 +3,82 @@
   --bg: #120d0a;
   --bg-soft: #1b120d;
   --surface: #241812;
+  --surface-2: #241812;
+  --card: #1b130f;
+  --panel: #110b08;
+  --inset: #140d0a;
+  --table-head: #21160f;
   --border: #3a281d;
+  --track: #2a1d15;
+  --track-strong: #5a4a3e;
+  --bar-pending: #4a3d34;
+  --bar-done: #8a7a6e;
   --text: #fbefe2;
+  --text-soft: #e7d6c6;
   --muted: #bfa48f;
   --accent: #ffb27a;
+  --accent-fill: #ffb27a;
   --accent-ink: #1a0e08;
+  --accent-rgb: 255, 178, 122;
+  --glow-rgb: 255, 140, 70;
+  --panel-rgb: 17, 11, 8;
+  --ink-rgb: 255, 255, 255;
+  --danger: #ff9a9a;
+  --st-blue: 142, 197, 255;
+  --st-teal: 90, 209, 198;
+  --st-green: 123, 216, 143;
+  --st-red: 255, 154, 154;
+  --sk-fill: #16100c;
+  --hill-fill: #120b08;
   --nav-height: 72px;
+  color-scheme: dark;
 }
+:root[data-theme='light'] {
+  --bg: #F4EDE3;
+  --bg-soft: #EDE2D4;
+
+  --surface: #FFFAF4;
+  --surface-2: #F8F1E8;
+  --card: #FFFAF4;
+  --panel: #F8F1E8;
+  --inset: #EFE3D5;
+  --table-head: #F0E5D8;
+
+  --border: #E2D2C0;
+  --track: #E8D9C8;
+  --track-strong: #CBB59D;
+
+  --bar-pending: #DCC9B5;
+  --bar-done: #A98B70;
+
+  --text: #352619;
+  --text-soft: #594533;
+  --muted: #796653;
+
+  --accent: #A85D2D;
+  --accent-fill: #E9A875;
+  --accent-ink: #2B190E;
+  --accent-rgb: 168, 93, 45;
+
+  --glow-rgb: 205, 135, 85;
+  --panel-rgb: 248, 241, 232;
+  --ink-rgb: 53, 38, 25;
+
+  --danger: #B3261E;
+
+  --st-blue: 42, 104, 155;
+  --st-teal: 24, 119, 105;
+  --st-green: 47, 119, 65;
+  --st-red: 179, 38, 30;
+
+  --sk-fill: #F4EDE3;
+  --hill-fill: #EDE2D4;
+
+  color-scheme: light;
+}
+
+
+
 
 * { box-sizing: border-box; }
 html, body { margin: 0; }
@@ -33,11 +102,11 @@ a { color: inherit; text-decoration: none; }
   font-weight: 600;
   cursor: pointer;
 }
-.btn-primary { background: var(--accent); color: var(--accent-ink); }
+.btn-primary { background: var(--accent-fill); color: var(--accent-ink); }
 .btn-primary:hover { filter: brightness(1.08); }
 .btn-semioutline { border-color: var(--accent); color: var(--text);  background: color-mix(in srgb, var(--accent-ink) 95%, transparent); }
 .btn-outline { border-color: var(--accent); color: var(--text); background: transparent; }
-.btn-outline:hover { background: rgba(255, 178, 122, 0.1); }
+.btn-outline:hover { background: rgba(var(--accent-rgb), 0.1); }
 .btn-small { padding: 10px 18px; font-size: 0.95rem; }
 
 .page { padding: 64px 0 96px; }

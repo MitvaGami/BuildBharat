@@ -9,8 +9,8 @@
   text-transform: capitalize;
   white-space: nowrap;
 }
-.OPEN, .PENDING { color: #ffb27a; background: rgba(255, 178, 122, 0.12); }
-.ASSIGNED { color: #8ec5ff; background: rgba(142, 197, 255, 0.12); }
-.IN_PROGRESS { color: #5ad1c6; background: rgba(90, 209, 198, 0.12); }
-.COMPLETED, .WON { color: #7bd88f; background: rgba(123, 216, 143, 0.12); }
-.REJECTED { color: #ff9a9a; background: rgba(255, 154, 154, 0.12); }
+.OPEN, .PENDING { color: var(--accent); background: rgba(var(--accent-rgb), 0.12); }
+.ASSIGNED { color: rgb(var(--st-blue)); background: rgba(var(--st-blue), 0.12); }
+.IN_PROGRESS { color: rgb(var(--st-teal)); background: rgba(var(--st-teal), 0.12); }
+.COMPLETED, .WON { color: rgb(var(--st-green)); background: rgba(var(--st-green), 0.12); }
+.REJECTED { color: var(--danger); background: rgba(var(--st-red), 0.12); }

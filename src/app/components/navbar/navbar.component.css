@@ -3,7 +3,7 @@
   top: 0;
   z-index: 10;
   height: var(--nav-height);
-  background: rgba(14, 9, 7, 0.92);
+  background: rgba(var(--panel-rgb), 0.92);
   border-bottom: 1px solid var(--border);
   backdrop-filter: blur(8px);
 }

@@ -8,28 +8,28 @@
 }
 .sky { display: block; width: 100%; height: 100%; }
 
-.sun { fill: rgba(255, 178, 122, 0.14); stroke: rgba(255, 178, 122, 0.3); stroke-width: 1; animation: fade 1.4s ease both; }
-.far-hills { fill: rgba(255, 178, 122, 0.04); stroke: rgba(255, 178, 122, 0.2); stroke-width: 1; vector-effect: non-scaling-stroke; animation: fade 1.2s ease both; }
+.sun { fill: rgba(var(--accent-rgb), 0.14); stroke: rgba(var(--accent-rgb), 0.3); stroke-width: 1; animation: fade 1.4s ease both; }
+.far-hills { fill: rgba(var(--accent-rgb), 0.04); stroke: rgba(var(--accent-rgb), 0.2); stroke-width: 1; vector-effect: non-scaling-stroke; animation: fade 1.2s ease both; }
 
-.birds { fill: none; stroke: #ffb27a; stroke-width: 1.2; stroke-linecap: round; opacity: 0.8; animation: fade 1s ease 2.4s both; }
+.birds { fill: none; stroke: var(--accent); stroke-width: 1.2; stroke-linecap: round; opacity: 0.8; animation: fade 1s ease 2.4s both; }
 
 /* every building is an outline that grows up from the ground, left to right */
 .tower { transform-box: fill-box; transform-origin: 50% 100%; animation: rise 1.3s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-.body { fill: #16100c; stroke: #ffb27a; stroke-width: 1.2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.body { fill: var(--sk-fill); stroke: var(--accent); stroke-width: 1.2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 .dim .body { stroke-opacity: 0.5; }
-.lines { fill: none; stroke: #ffb27a; stroke-opacity: 0.4; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.lines { fill: none; stroke: var(--accent); stroke-opacity: 0.4; stroke-width: 1; vector-effect: non-scaling-stroke; }
 .dim .lines { stroke-opacity: 0.22; }
 
 /* crane and the unfinished building appear last */
 .site { animation: fade 1s ease 3.3s both; }
-.crane { fill: none; stroke: #ffb27a; stroke-width: 1.2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.crane { fill: none; stroke: var(--accent); stroke-width: 1.2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 
 .hill {
-  fill: #120b08;
-  stroke: #ffb27a;
+  fill: var(--hill-fill);
+  stroke: var(--accent);
   stroke-width: 2;
   vector-effect: non-scaling-stroke;
-  filter: drop-shadow(0 0 5px rgba(255, 178, 122, 0.65));
+  filter: drop-shadow(0 0 5px rgba(var(--glow-rgb), 0.65));
 }
 
 @keyframes rise { from { transform: scaleY(0); } to { transform: scaleY(1); } }
